@@ -42,7 +42,6 @@ class PostForm(forms.ModelForm):
         if not pub_date:
             return now_dt
 
-        # При редактировании разрешаем оставить старую дату, если пользователь её не менял
         if self.instance and self.instance.pk and self.instance.pub_date:
             if pub_date == self.instance.pub_date:
                 return pub_date
